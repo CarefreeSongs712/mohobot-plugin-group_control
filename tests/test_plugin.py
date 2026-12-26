@@ -24,8 +24,13 @@ def test_manifest_and_schema() -> None:
     metadata = yaml.safe_load((ROOT / "metadata.yaml").read_text(encoding="utf-8"))
     assert metadata["name"] == "group_control"
     assert metadata["author"] == "CarefreeSongs712"
-    assert metadata["version"] == "1.0.2"
+    assert metadata["version"] == "1.0.3"
     assert metadata["api_version"] == 1
+    assert metadata["mohobot_version"] == ">=0.2.0"
+    from packaging.specifiers import SpecifierSet
+    from packaging.version import Version
+    assert SpecifierSet(metadata["mohobot_version"]).contains(Version("0.2.0"))
+    assert not SpecifierSet(metadata["mohobot_version"]).contains(Version("0.1.0"))
     assert metadata["license"] == "MIT"
     assert metadata["repo"] == "https://github.com/CarefreeSongs712/mohobot-plugin-group_control"
     schema = json.loads((ROOT / "_conf_schema.json").read_text(encoding="utf-8"))
