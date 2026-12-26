@@ -12,10 +12,10 @@ Mohobot 群组控管插件：按群号配置 LLM 排除群与完全禁用 Bot �
 ## 安装与启用
 
 1. 在 Mohobot Web 面板打开「插件市场」，刷新索引后找到「群组控管」（`group_control`）并安装；或由维护者把本仓库内容放入 `data/plugins/group_control/`。
-2. 插件默认启用；在「插件管理」列表中确认 `group_control` 已加载。宿主版本需 `>=0.2.0`（`metadata.yaml` 的 `mohobot_version` 约束）。
+2. 插件默认启用；在「插件管理」列表中确认 `group_control` 已加载。宿主版本需 `>=0.2.1`（`metadata.yaml` 的 `mohobot_version` 约束）。
 3. 点击该插件的「配置」，填写群号列表并保存。
 
-宿主需要从 **0.2.0** 起支持同步群控策略钩子 `group_llm_excluded(group_id)` 与 `group_disabled(group_id)`（`api_version: 1` 的配套群控扩展）。插件清单要求 `mohobot_version: ">=0.2.0"`；0.1.x 旧宿主会在安装/加载兼容性校验时被拒绝，不会接受一个群控静默失效的版本。
+宿主需要从 **0.2.0** 起支持同步群控策略钩子 `group_llm_excluded(group_id)` 与 `group_disabled(group_id)`（`api_version: 1` 的配套群控扩展）。插件清单要求 `mohobot_version: ">=0.2.1"`：0.1.x 缺少钩子，0.2.0 内置了同名临时副本，两者都会被兼容性校验拒绝，避免群控静默失效或覆盖宿主内置插件；宿主自 0.2.1 起不再内置 `group_control`，只从插件市场安装本外置插件。
 
 ## 配置
 
@@ -46,7 +46,7 @@ Mohobot 群组控管插件：按群号配置 LLM 排除群与完全禁用 Bot �
 - 完全禁用群内收到的消息仍会写入 history 原始归档；禁用只阻止 Bot 处理与发送，不删除归档。
 - LLM 排除群与完全禁用群同时配置时，以完全禁用为准。
 - 完全禁用同时拦截入站群事件（消息/通知/申请等）与出站群消息动作（`send_group_msg`、`send_group_forward_msg`、`send_msg` 群目标、异步后缀等）；查询类接口与私聊不拦截。
-- 宿主核心自 0.2.0 起移除旧版 `GlobalConfig.llm_excluded_groups`；从旧核心迁移时需在本插件配置中重新填写原 LLM 排除群号。
+- 宿主核心自 0.2.0 起移除旧版 `GlobalConfig.llm_excluded_groups`；从旧核心迁移时需在本插件配置中重新填写原 LLM 排除群号。宿主 0.2.0 的临时内置副本已在 0.2.1 移除，本插件从插件市场独立分发。
 - 多插件同时实现策略钩子时，任意启用插件返回 `True` 即生效；插件加载时校验策略钩子必须为同步函数。
 
 ## 本地开发
