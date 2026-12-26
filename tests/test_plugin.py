@@ -24,7 +24,7 @@ def test_manifest_and_schema() -> None:
     metadata = yaml.safe_load((ROOT / "metadata.yaml").read_text(encoding="utf-8"))
     assert metadata["name"] == "group_control"
     assert metadata["author"] == "CarefreeSongs712"
-    assert metadata["version"] == "1.0.0"
+    assert metadata["version"] == "1.0.1"
     assert metadata["api_version"] == 1
     assert metadata["license"] == "MIT"
     assert metadata["repo"] == "https://github.com/CarefreeSongs712/mohobot-plugin-group_control"

@@ -1,7 +1,7 @@
 name: group_control
 author: CarefreeSongs712
 display_name: 群组控管
-version: 1.0.0
+version: 1.0.1
 description: 按群配置 LLM 排除群与完全禁用 Bot 的群
 repo: https://github.com/CarefreeSongs712/mohobot-plugin-group_control
 license: MIT

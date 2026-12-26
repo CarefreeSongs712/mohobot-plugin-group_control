@@ -19,6 +19,8 @@ jobs:
 
   package-check:
     runs-on: ubuntu-latest
+    env:
+      PACKAGE_DIR: ${{ runner.temp }}/mohobot-plugin-group_control
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -31,8 +33,6 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml packaging
       - name: Stage tracked plugin files outside the host checkout
-        env:
-          PACKAGE_DIR: ${{ runner.temp }}/mohobot-plugin-group_control
         run: |
           mkdir -p "$PACKAGE_DIR"
           git archive --format=tar HEAD | tar -xf - -C "$PACKAGE_DIR"
